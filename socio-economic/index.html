@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PFAS | Socio-Economic Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <img class="logo" src="assets/pfas-logo.jpg" alt="PFAS, Punjab Financial Advisory Services">
+    <div class="brand-title">
+      <h1>Socio-Economic <span>Dashboard</span></h1>
+      <p>Pakistan, from province to district</p>
+    </div>
+    <div class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="search" type="search" placeholder="Find your district, division or province" autocomplete="off" aria-label="Find a place">
+      <ul id="suggest" hidden></ul>
+    </div>
+    <div class="mode" role="group" aria-label="Screen mode">
+      <button type="button" data-mode="light" aria-pressed="true" aria-label="Light mode"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500 19 19M19 5l-1.500 1.500M6.500 17.500 5 19"/></svg><span>Light</span></button>
+      <button type="button" data-mode="dark" aria-pressed="false" aria-label="Dark mode"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/></svg><span>Dark</span></button>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Topics">
+  <div class="wrap" id="tabs"></div>
+</nav>
+
+<main class="wrap">
+  <section class="placebar">
+    <div>
+      <p class="crumb" id="crumb"></p>
+      <h2 id="placeName"></h2>
+    </div>
+    <div class="pickers">
+      <label>Province<select id="selProv"></select></label>
+      <label>Division<select id="selDiv"></select></label>
+      <label>District<select id="selDist"></select></label>
+      <button id="reset" type="button">All Pakistan</button>
+    </div>
+  </section>
+  <div id="view"></div>
+  <footer>
+    Source: Pakistan Bureau of Statistics public microdata (PSLM 2019-20, HIES 2024-25, LFS 2024-25, PDS 2020), weighted estimates.
+    Boundaries: OCHA COD-AB Pakistan 2022. “Rural only” marks district figures that do not include towns and cities. “Small sample” marks figures based on fewer than 30 survey observations; these districts are left out of the rankings.
+  </footer>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+
+<script src="data/survey-data.js"></script>
+<script src="data/districts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

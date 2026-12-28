@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PFAS | Economic Census Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<aside class="side">
+  <div class="brand">
+    <span class="logo"><img src="assets/pfas-logo.jpg" alt="PFAS, Punjab Financial Advisory Services"></span>
+    <h1>Economic Census <span>Dashboard · 2023</span></h1>
+  </div>
+  <nav aria-label="Pages" id="nav"></nav>
+  <div class="mode" role="group" aria-label="Screen mode">
+    <button type="button" data-mode="light" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500 19 19M19 5l-1.500 1.500M6.500 17.500 5 19"/></svg>Light</button>
+    <button type="button" data-mode="dark" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/></svg>Dark</button>
+  </div>
+</aside>
+
+<div class="main">
+  <header class="bar">
+    <div class="where">
+      <p id="crumb"></p>
+      <h2 id="placeName"></h2>
+    </div>
+    <div class="pick">
+      <div class="search">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input id="search" type="search" placeholder="Find a district or province" autocomplete="off" aria-label="Find a place">
+        <ul id="suggest" hidden></ul>
+      </div>
+      <select id="selProv" aria-label="Province"></select>
+      <select id="selDist" aria-label="District"></select>
+      <button id="reset" type="button">Show all</button>
+    </div>
+  </header>
+  <main id="view"></main>
+  <footer>
+    Source: Pakistan Bureau of Statistics, Economic Census 2023 (district tables of establishments and workforce). Covers Punjab, Sindh, Khyber Pakhtunkhwa and Balochistan.
+    Azad Kashmir, Gilgit-Baltistan and Islamabad are not in the published district tables. Boundaries: OCHA COD-AB Pakistan 2022. “Businesses” here means every establishment the census counted, including schools, mosques and government offices.
+  </footer>
+</div>
+<div id="tip" role="tooltip" hidden></div>
+
+<script src="data/census.js"></script>
+<script src="data/geo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
