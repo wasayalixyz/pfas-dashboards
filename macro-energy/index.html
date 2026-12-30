@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PFAS | Macro &amp; Energy Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap">
+    <span class="logo"><img src="assets/pfas-logo.jpg" alt="PFAS, Punjab Financial Advisory Services"></span>
+    <div class="title">
+      <h1>Macro &amp; Energy Dashboard</h1>
+      <p>Pakistan · prices, fuel and the economy</p>
+    </div>
+    <p class="asof" id="asof"></p>
+    <div class="mode" role="group" aria-label="Screen mode">
+      <button type="button" data-mode="light" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500 19 19M19 5l-1.500 1.500M6.500 17.500 5 19"/></svg>Light</button>
+      <button type="button" data-mode="dark" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/></svg>Dark</button>
+    </div>
+  </div>
+</header>
+
+<div class="ticker"><div class="wrap" id="ticker"></div></div>
+
+<nav class="tabs" aria-label="Pages"><div class="wrap" id="nav"></div></nav>
+
+<main class="wrap" id="page"></main>
+
+<footer class="wrap" id="foot"></footer>
+
+<div id="tip" role="status" hidden></div>
+
+<script src="data/macro-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
